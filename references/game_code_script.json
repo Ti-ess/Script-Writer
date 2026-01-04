@@ -1,0 +1,159 @@
+{
+	"background": "Graphics/Backgrounds/bkgd.png",
+	"actors": {
+		"LeftActor": "",
+		"RightActor": "",
+		"CenterActor": "Graphics/Characters/Test/Test.png"
+	},
+	"BGM": "",
+	"cells" : {
+		"0": {
+			"index": 0,
+			"nodeType": "page",
+			"resource": "test",
+			"next": "201"
+		},
+		"901": {
+			"index": 901,
+			"nodeType": "changeBGM",
+			"resource": "Audio/Music/restful.mp3",
+			"next": "111"
+		},
+		"111":{
+			"index": 111,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"focus": "center",
+			"speech": "Hello, world- This is a test! Let's see if this is working!",
+			"voice": "Audio/Voice/Ethel/test.mp3",
+			"next": "1"
+		},
+		"201":{
+			"index": 201,
+			"nodeType": "fade",
+			"direction": "in",
+			"time": 30,
+			"next": "901"
+		},
+		"1":{
+			"index": 1,
+			"nodeType": "choice",
+			"choices": [
+				{
+					"text": "This is a test choice!",
+					"next": "2"
+				},
+				{
+					"text": "This is another test choice!",
+					"next": "3"
+				},
+				{
+					"text": "Let's talk about fish",
+					"next": "4"
+				},
+				{
+					"text": "Say pancakes!",
+					"next": "5"
+				}
+			]
+
+		},
+		"2":{
+			"index":2,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "You chose the first choice.",
+			"voice": "Audio/Voice/Ethel/test0.mp3",
+			"next": "6"
+		},
+		"3":{
+			"index":3,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "You chose the second choice this time.",
+			"voice": "Audio/Voice/Ethel/test1.mp3",
+			"next": "6"
+		},
+		"4":{
+			"index":4,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "I don't want to talk about fish.",
+			"voice": "Audio/Voice/Ethel/test2.mp3",
+			"next": "6"
+		},
+		"5":{
+			"index":5,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "Umm... ok... pancakes.... are you feeling ok?",
+			"voice": "Audio/Voice/Ethel/test3.mp3",
+			"next": "6"
+		},
+		"6":{
+			"index":6,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "This is the next part of the test.",
+			"voice": "Audio/Voice/Ethel/test4.mp3",
+			"next": "7"
+		},
+		"7":{
+			"index":7,
+			"nodeType": "checkFlag",
+			"flag": "testFlag",
+			"wantedValue": true,
+			"nextTrue": "8",
+			"nextFalse": "9"
+		},
+		"8":{
+			"index":8,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "The flag is true!",
+			"voice": "Audio/Voice/Ethel/test5.mp3",
+			"next": "10"
+		},
+		"9":{
+			"index":9,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "The flag is false!",
+			"voice": "Audio/Voice/Ethel/test6.mp3",
+			"next": "10"
+		},
+		"10":{
+			"index":10,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "This is the end of the test for now.",
+			"voice": "Audio/Voice/Ethel/test7.mp3",
+			"next": "11"
+		},
+		"11":{
+			"index":11,
+			"nodeType": "changeParty",
+			"changeType": "add",
+			"actor": "First Last",
+			"next": {
+				"wasSuccessful": "12",
+				"wasUnsuccessful": "13"
+			}
+		},
+		"13":{
+			"index":13,
+			"nodeType": "dialogue",
+			"speaker": "TestSpeaker",
+			"speech": "FAILED TO ADD TO PARTY.",
+			"voice": "",
+			"next": "12"
+		},	
+		"12":{
+			"index":12,
+			"nodeType": "goToMap",
+			"mapName": "",
+			"position": [0, 0, 0],
+			"next": "-1"
+		}
+	}
+}
